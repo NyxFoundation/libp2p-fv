@@ -1,6 +1,6 @@
 ---
 title: Verification Tool Selection
-last_updated: 2026-11-23
+last_updated: 2026-12-15
 tags:
   - formal-verification
   - libp2p
@@ -11,10 +11,15 @@ tags:
 
 ## Decision
 
-This branch uses **Veil**, embedded in Lean, instead of the former
-Quint/TLC/Apalache/Lean/Tamarin plan. There is no second protocol model to keep
-in sync. Veil extracts executable transitions and verification conditions from
-the same action definitions.
+**Veil**, embedded in Lean, is the selected framework for the GossipSub
+reference models and deductive composition. It supersedes the earlier general
+Quint/TLC/Apalache/Lean/Tamarin plan for that work. Veil extracts executable
+transitions and verification conditions from the same action definitions.
+
+The existing Quint/TLC session, negotiation and specification-audit milestones
+remain reproducible, independent artifacts. Their models, evidence and CI gates
+are retained. They are not translations of the Veil models, and no cross-model
+refinement or composition theorem is established by keeping both suites.
 
 The dependency is pinned to Veil commit
 `578ec0b77a0936cb502e15bdb468047211abd6b9`, with Lean 4.35.0 and transitive
@@ -102,3 +107,23 @@ there is no symbolic or computational cryptographic proof in this artifact.
 The source inventory and its S/D/K classifications remain authoritative.
 A profile choice is not a new MUST in the wire specification. Existing ACL2s
 GossipSub and Floodsub work remains prior work, not a proof dependency.
+
+## Retained finite milestones and source audit
+
+The [session-authority milestone](session-safety.md) supplies finite Quint/TLC
+checks for R-03.01 and R-04.01. The [negotiation milestone](negotiation-safety.md)
+adds four finite Quint/TLC checks for N-05.01 and N-05.02. Both use Apalache for
+translation, not as a symbolic proof engine. These finite results do not establish
+unbounded safety or implementation correspondence. Veil's parameterized theorems
+apply to its own transition systems and external contracts; shared obligation IDs
+do not extend those theorems to the Quint models.
+
+The [specification safety audit](specification-safety-audit.md) adds a clause-to-guard
+assessment of those four obligations and finite contrast checks. Future slices
+must distinguish specification constraints, external assumptions, and additional
+local contracts before checking safety. A counterexample counts as a specification
+finding only after its source correspondence is assessed; a guard-removal mutant
+alone is not a specification-conformance witness. In particular, a QUIC wire reset
+need not be an application-visible terminating outcome. Each model's reset and
+cancellation events retain the meaning specified by its own profile; their names
+alone do not establish an event correspondence.

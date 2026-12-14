@@ -1,6 +1,6 @@
 ---
 title: Lifecycle and End-to-End Safety Properties
-last_updated: 2026-11-05
+last_updated: 2026-12-15
 tags:
   - formal-verification
   - libp2p
@@ -9,8 +9,18 @@ tags:
 ---
 # Lifecycle and End-to-End Safety Properties
 
-[Inventory and conventions](../../inventory.md). All rows are **proposed derived
-obligations (D)**, not additional libp2p wire requirements. Sources supply component
+[Inventory and conventions](../../inventory.md). All rows are **derived
+obligations (D)**, not additional libp2p wire requirements. R-03.01 and R-04.01
+have [finite-model evidence](../session-safety.md) for an abstract lifecycle
+profile. Those finite checks do not establish unbounded safety, implementation
+correspondence or either entire parent family. Separate Veil model projections
+are recorded in the [coverage ledger](../../verification/coverage.json); their
+parameterized theorems do not discharge the original rows' full dependencies.
+The [source audit](../specification-safety-audit.md) finds that the cited lifecycle
+interface does not define the cancellation/atomic-effect and callback-ownership
+contracts used by these models. Guard-removal traces are not automatically
+specification-conforming counterexamples.
+Sources supply component
 contracts; the cross-layer implications still require proof. `P` is the selected
 profile and `s` a local session generation. A parent dependency means all its
 applicable children. Assumptions and unverified dependencies remain explicit.

@@ -1,6 +1,8 @@
 # libp2p-fv
 
 Veil/Lean reference safety models for a libp2p GossipSub v1.3 receiver.
+Finite Quint/TLC session and negotiation models and a specification safety audit
+are retained as separate research artifacts with their original evidence.
 **This is not a completed verification of the entire libp2p inventory.**
 The models have explicit authentication, parser, validation, timer and score
 interfaces; they are not verified production implementations.
@@ -52,6 +54,7 @@ verification is **not** a claim that all 160 inventory obligations are discharge
 | `Libp2p/PipelineSafety.lean` | Unbounded reachability proof over Pipeline's generated transition system |
 | `Libp2p/Proof.lean` | Typed bridge from Veil WP proofs to its relational semantics; used by Pipeline's reachability proof |
 | `Tests/` | Axiom audit, policy boundary tests and coverage-ledger checks |
+| `models/`, `tests/`, `evidence/` | Finite Quint/TLC session, negotiation and specification-boundary checks, runner tests and archived evidence |
 | [Profile](docs/veil-profile.md) | Fixed source, feature choices, ownership and external contracts |
 | [Coverage ledger](verification/coverage.json) | All 160 child IDs, model projections, assumptions, omissions and exclusions |
 | [Verification results](docs/verification-results.md) | Integration checks, review disposition and remaining composition limits |
@@ -90,6 +93,23 @@ The inventory's original obligations are not collectively discharged. The
 coverage ledger distinguishes model-level evidence from external contracts,
 unmodeled requirements, tested policies and exclusions. In particular, the
 libp2p-scoped Pipeline theorem is not the original Ethereum E2E theorem.
+
+The first [session-authority checks](docs/session-safety.md) cover R-03.01 and
+R-04.01 in five finite Quint/TLC configurations, with normal-path witnesses and
+mutation counterexamples. Reproduce with `npm ci`, `npm run test:coverage`, and
+`npm run verify` (Node.js 24 and Java 21+).
+[Negotiation failure checks](docs/negotiation-safety.md) cover N-05.01 and N-05.02
+in four finite Quint/TLC configurations, including concurrent streams and a
+reconnecting peer. These results are not unbounded or implementation proofs.
+The [specification safety audit](docs/specification-safety-audit.md) separates
+source requirements from added local contracts. It finds that QUIC wire reset
+need not terminate negotiation, but establishes no specification contradiction
+or implementation vulnerability; guarded-model safety alone is not specification
+safety.
+Run the negotiation and specification checks using their linked guides, which
+prepare pinned tools before entering a loopback-only network namespace. Their
+workflows and the session and Veil workflows remain independent verification gates.
+No refinement or composition theorem connects the Quint and Veil models.
 
 ## Prior work
 
