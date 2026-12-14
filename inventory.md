@@ -2,12 +2,18 @@
 
 ## Evidence status
 
+The original obligations are **not collectively discharged**. Veil model-level
+evidence and its limits are recorded in the [coverage ledger](verification/coverage.json)
+and [reference profile](docs/veil-profile.md); a model projection does not prove
+all of an inventory row's premises and dependencies.
+
 R-03.01 and R-04.01 have [finite-model Quint/TLC evidence](docs/session-safety.md)
 for the abstract lifecycle profile. N-05.01 and N-05.02 have
 [finite-model Quint/TLC evidence](docs/negotiation-safety.md) for the abstract
-negotiation profile. Other obligations remain **proposed**, not proved or
-model-checked. No unbounded or implementation proof is claimed. A parent family
-is not established by checking only some children.
+negotiation profile. These finite results are distinct from Veil's parameterized
+model theorems; neither establishes production implementation correspondence or
+a cross-model theorem. A parent family is not established by checking only some
+children.
 The [specification audit](docs/specification-safety-audit.md) reassesses these four
 D obligations against their source clauses. It distinguishes conditional model
 results, local-contract gaps, and a counterexample to equating QUIC wire reset
@@ -16,9 +22,10 @@ The original 61 candidates are tracked as **53 active parent families and
 8 excluded families**.
 Active parents have 160 child obligations in the four linked documents. Excluded
 IDs retain traceability, not coverage. The
-[tool selection](docs/verification-tool-selection.md) proposes approaches for
-the libp2p-related subset; tool selection alone establishes no obligation, and no
-implementation has been selected. Beyond the documented abstract checks,
+[tool selection](docs/verification-tool-selection.md) adopts Veil for the
+libp2p reference models while retaining the finite Quint/TLC milestones; tool
+selection alone establishes no obligation, and no production implementation has
+been selected. Beyond the documented abstract checks,
 a selected deployment profile and complete per-topic/fork instantiation are
 required before an Ethereum end-to-end result; these parameterized obligations
 are not that result.
